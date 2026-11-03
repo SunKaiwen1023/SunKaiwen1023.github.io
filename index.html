@@ -261,6 +261,13 @@ ul{padding:0;list-style:none}
 .lay .btn:hover{background:var(--ink);color:var(--paper)}
 .lay .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(8px,1.4vw,18px)}
 .lay .btn-row .btn{margin-top:0}
+.lay .vid{position:relative;aspect-ratio:16/9;border:1px solid var(--rule);background:var(--paper-2);overflow:hidden;cursor:pointer}
+.lay .vid img{width:100%;height:100%;object-fit:cover;display:block}
+.lay .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lay .vid .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(19,27,33,.14);transition:background .25s ease}
+.lay .vid:hover .play{background:rgba(19,27,33,.3)}
+.lay .vid .play span{font-family:var(--ff-mono);font-size:var(--fs-micro);letter-spacing:.12em;text-transform:uppercase;background:var(--mint);color:var(--ink);padding:13px 24px;border-radius:2px}
+.lay .vid-fig{max-width:760px;width:100%;justify-self:center}
 .lay .gal{display:grid;gap:clamp(10px,1.2vw,16px);aspect-ratio:8/1}
 .lay .gal.six{grid-template-columns:repeat(6,minmax(0,1fr))}
 .lay .gal.five{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -559,6 +566,14 @@ const PROJECTS = [
               <figcaption>Basic workflow, annotated</figcaption>
             </figure>
           </div>
+
+          <figure class="fig vid-fig">
+            <div class="vid" onclick="playVid(this,'E5vQ_qrTCm8')">
+              <img src="images/computation/plugin/demo_poster.jpg" alt="SectionToolkit demo video">
+              <span class="play"><span>Watch the 6-min demo</span></span>
+            </div>
+            <figcaption>Full walkthrough — model to coordinated sheet set</figcaption>
+          </figure>
 
           <div class="gal six">
             <figure class="fig fill">
@@ -1573,6 +1588,10 @@ function viewAbout(){
    the strands toward it; scrolling inverts the sag, so the form
    flips from tension (hanging) to compression (arching).
    ============================================================ */
+/* click-to-play: swaps the poster for the real player on demand */
+function playVid(el,id){
+  el.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+}
 let heroStop=null;
 function initHero(){
   if(heroStop){heroStop();heroStop=null;}
