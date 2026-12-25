@@ -419,8 +419,7 @@ const PROFILE = {
   name:"Kaiwen Sun",
   statement:["Computational designer building the\u00A0","intelligent systems"," that translate complex design into what gets built."],  location:"Pittsburgh, PA",
   status:"M.S. Computational Design, Carnegie Mellon University — graduating May 2027",
-  focus:"Robotics, computer vision, and design automation, plus the architecture that gives them something to build.",
-  email:"sunkaiwen1023@gmail.com",
+  focus:"Design automation, AI-assisted tools, computer vision and robotics, from the design model to the built part.",  email:"sunkaiwen1023@gmail.com",
   emailSchool:"kaiwens@andrew.cmu.edu",
   cv:"https://drive.google.com/file/d/1rukTy9emOoNi7LMfIIsTwQJo8BFKRaoE/view?usp=drive_link",
   portrait:"images/general/headshot_3.jpg",
@@ -467,8 +466,255 @@ const PROFILE = {
    ============================================================ */
 const PROJECTS = [
   /* ---------- COMPUTATION ---------- */
+  {
+    id:"section-automation", cat:"Computation", title:"Section Automation Plugin", year:"2026",
+    image:"images/computation/plugin/sectiontoolkit_demo.mp4", fit:"contain", tags:["Automation","Tooling"],    sub:"A Rhino 8 / Grasshopper plugin that automates section drawing and sheet set generation.",
+    meta:{Role:"Developer",Context:"HKS LINE (Labatory of INtensive Exploration)",Advisors:"Deniz Arslan, Tim Logan",Stack:"C#, Python, RhinoCommon",Completed:"Aug 2026"},
+    metaSpan:{Context:2},
+    blocks:[
+      {html:`
+        <div class="lay">
+
+          <div class="trio">
+            <div class="txt">
+              <p class="tagline">The problem</p>
+              <h2>Section documentation is hours of identical, error-prone drafting</h2>
+              <p class="body-copy">Cutting sections, naming views, laying them out to scale, dropping in title blocks and key plans — every project repeats the same sequence by hand, and every hand-made sheet set drifts out of sync the moment the model changes.</p>
+            </div>
+
+            <div class="txt">
+              <p class="tagline">What it does</p>
+              <h2>Geometry in, coordinated sheet set out</h2>
+              <p class="body-copy">SectionToolkit takes model geometry, section curves or section planes and produces the documentation set programmatically: clipping planes and named section views, one to four views laid out per sheet at a chosen architectural scale, viewports sized adaptively rather than dimensioned by hand, title blocks, key plans with per-sheet cut indicators, and PDF export with resolution control.</p>
+            </div>
+
+            <div class="txt">
+              <p class="tagline">How it was built</p>
+              <h2>Modular, unit-aware, and shipped</h2>
+              <p class="body-copy">The architecture is modular and unit-aware, so a project in imperial and one in metric run through the same components without a rewrite — and a set of RhinoCommon issues around view generation and PDF export had to be solved along the way. Developed independently over a summer at HKS LINE, released under MIT, and installable through Rhino's own Package Manager rather than handed over as a folder of files.</p>
+            </div>
+          </div>
+
+          <div class="pair">
+            <figure class="fig fill">
+              <img src="images/computation/plugin/section_toolkit_component_icons.jpg" alt="SectionToolkit component icons">
+              <figcaption>The component set</figcaption>
+            </figure>
+            <figure class="fig fill">
+              <img src="images/computation/plugin/annotated_basic_workflow_diagram.jpg" alt="Annotated basic workflow">
+              <figcaption>Basic workflow, annotated</figcaption>
+            </figure>
+          </div>
+
+          <figure class="fig vid-fig">
+            <div class="vid" onclick="playVid(this,'E5vQ_qrTCm8')">
+              <img src="images/computation/plugin/demo_poster.jpg" alt="SectionToolkit demo video">
+              <span class="play"><span>Watch the 6-min demo</span></span>
+            </div>
+            <figcaption>Full walkthrough — model to coordinated sheet set</figcaption>
+          </figure>
+
+          <div class="gal six">
+            <figure class="fig fill">
+              <img src="images/computation/plugin/components/run_control.png" alt="Run Control">
+              <figcaption>Run Control</figcaption>
+            </figure>
+            <figure class="fig fill">
+              <img src="images/computation/plugin/components/unit_context.png" alt="Unit Context">
+              <figcaption>Unit Context</figcaption>
+            </figure>
+            <figure class="fig fill">
+              <img src="images/computation/plugin/components/sheet_settings.png" alt="Sheet Settings">
+              <figcaption>Sheet Settings</figcaption>
+            </figure>
+            <figure class="fig fill">
+              <img src="images/computation/plugin/components/section_generator.png" alt="Section Generator">
+              <figcaption>Section Generator</figcaption>
+            </figure>
+            <figure class="fig fill">
+              <img src="images/computation/plugin/components/sheet_generator.png" alt="Sheet Generator">
+              <figcaption>Sheet Generator</figcaption>
+            </figure>
+            <figure class="fig fill">
+              <img src="images/computation/plugin/components/key_plan_generator.png" alt="Key Plan Generator">
+              <figcaption>Key Plan Generator</figcaption>
+            </figure>
+          </div>
+
+          <div class="gal five">
+            <figure class="fig fill">
+              <img src="images/computation/plugin/components/key_plan_control.png" alt="Key Plan Control">
+              <figcaption>Key Plan Control</figcaption>
+            </figure>
+            <figure class="fig fill">
+              <img src="images/computation/plugin/components/name_builder.png" alt="Name Builder">
+              <figcaption>Name Builder</figcaption>
+            </figure>
+            <figure class="fig fill">
+              <img src="images/computation/plugin/components/TB_control.png" alt="Title Block Control">
+              <figcaption>Title Block Control</figcaption>
+            </figure>
+            <figure class="fig fill">
+              <img src="images/computation/plugin/components/display_control.png" alt="Display Control">
+              <figcaption>Display Control</figcaption>
+            </figure>
+            <figure class="fig fill">
+              <img src="images/computation/plugin/components/print_control.png" alt="Print Control">
+              <figcaption>Print Control</figcaption>
+            </figure>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn" data-cur="link" href="https://www.food4rhino.com/en/app/sectiontoolkit" target="_blank" rel="noopener">Install from Food4Rhino <span aria-hidden="true">↗</span></a>
+            <a class="btn" data-cur="link" href="https://github.com/SunKaiwen1023/SectionToolkit" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+
+        </div>`}
+    ]
+  },
  {
-    id:"manusense", cat:"Computation", title:"ManuSense", year:"2026",
+    id:"scotty3d", cat:"Computation", title:"Rendering Engine from Scratch", year:"2026",
+    image:"images/computation/scotty3D/styles.mp4",fit:"contain",
+    tags:["Computer Graphics","Tooling"],
+    sub:"Building a complete 3D renderer in C++: rasterizer, mesh editor, path tracer, animation system.",
+    meta:{Role:"Individual · A5.5 with Isabella Kwon",Context:"15662 · Computer Graphics · CMU",Instructor:"Oscar Dadfar",Stack:"C++",Completed:"Dec 2026"},
+    blocks:[
+      {html:`
+        <div class="lay">
+
+          <section class="sect">
+            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+
+              <div class="txt">
+                <p class="tagline">Scope</p>
+                <h2>A renderer written end to end, not a renderer driven</h2>
+                <p class="body-copy">Scotty3D is the graphics framework behind CMU's 15-362/662. The application shell is given; every part that actually makes an image is not. Across six assignments I implement the pipeline myself in C++, screen-space rasterization, halfedge mesh operations, a physically based path tracer, and a skeletal animation system, each validated against the course test suite.</p>
+
+                <p class="tagline" style="margin-top:22px">Why it's here</p>
+                <p class="body-copy">Most of my work sits on top of graphics tools. This is the layer underneath them: what a clipping plane, a subdivision surface, or a soft shadow costs to compute, and why the tools I build with behave the way they do.</p>
+              </div>
+
+              <figure class="fig">
+                <img src="images/computation/scotty3D/profile.png" alt="Scotty3D Render window, path trace">
+                <figcaption>The Render window after A3 — path trace in progress</figcaption>
+              </figure>
+
+            </div>
+
+            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+
+              <div class="txt">
+                <p class="tagline">Build order</p>
+                <ul style="list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)">
+                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
+                    <span class="mono" style="color:var(--ink-3)">A0</span>
+                    <span style="font-size:var(--fs-small)">Toolchain, math and container libraries, debugging workflow</span>
+                    <span class="mono" style="color:var(--mint-deep)">Done</span>
+                  </li>
+                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
+                    <span class="mono" style="color:var(--ink-3)">A1</span>
+                    <span style="font-size:var(--fs-small)">Rasterizer — line and triangle rasterization, depth and blending, mip-mapping, supersampling</span>
+                    <span class="mono" style="color:var(--mint-deep)">Done</span>
+                  </li>
+                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
+                    <span class="mono" style="color:var(--ink-3)">A2</span>
+                    <span style="font-size:var(--fs-small)">MeshEdit — local and global halfedge operations, plus all eight optional operations, remeshing and simplification</span>
+                    <span class="mono" style="color:var(--mint-deep)">Done</span>
+                  </li>
+                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
+                    <span class="mono" style="color:var(--ink-3)">A2.5</span>
+                    <span style="font-size:var(--fs-small)">Independent extension — section planes and poché, right</span>
+                    <span class="mono" style="color:var(--mint-deep)">Done</span>
+                  </li>
+                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
+                    <span class="mono" style="color:var(--ink-3)">A3</span>
+                    <span style="font-size:var(--fs-small)">Path tracer — camera rays, BVH acceleration, materials, direct and environment lighting</span>
+                    <span class="mono" style="color:var(--mint-deep)">Done</span>
+                  </li>
+                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
+                    <span class="mono" style="color:var(--ink-3)">A4</span>
+                    <span style="font-size:var(--fs-small)">Animation — splines, skeleton kinematics, skinning, particles</span>
+                    <span class="mono" style="color:var(--mint-deep)">Done</span>
+                  </li>
+                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
+                    <span class="mono" style="color:var(--ink-3)">A5.5</span>
+                    <span style="font-size:var(--fs-small)">Final extension — artist-customizable stylized path tracing, below</span>
+                    <span class="mono" style="color:var(--mint-deep)">Done</span>
+                  </li>
+                </ul>
+                <p class="body-copy" style="color:var(--ink-3);font-size:var(--fs-micro);margin-top:12px">Coursework, so the source stays private.</p>
+              </div>
+
+              <div class="txt">
+                <p class="tagline">A2.5 · Independent extension</p>
+                <h2>The architect's section, inside a renderer</h2>
+                <p class="body-copy">A section is the drawing architects think with, and Scotty3D had no way to make one. I added the section plane as a new scene object: place it, move or rotate it, and the model is cut live in the viewport.</p>
+                <p class="body-copy">The cut face takes a poché, left open to show the inside, filled solid, hatched, or crosshatched, with fill, paper colour, profile line weight, hatch spacing and angle all adjustable. Look-direction buttons snap the camera square to the plane, as a plan, along ±X or ±Z, or flipped, so a plan or section is one click. With Cut Render on, the same cut carries through to the rendered image.</p>
+                <p class="body-copy">The result is a renderer that also draws: one model gives a plan cut at any height and a section through the stair, without leaving Scotty3D for a CAD package.</p>
+              </div>
+
+            </div>
+          </section>
+
+          <section class="sect">
+
+            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+              <div class="txt">
+                <p class="tagline">A5.5 · Final extension</p>
+                <h2>A path tracer that renders in a style you can author</h2>
+                <p class="body-copy">With Isabella Kwon I extended the A3 path tracer into a stylized renderer. The same scene, geometry and lighting can come out photoreal, as anime cel shading, as pen-and-ink hatching, as an architectural drawing, or as a blueprint. It runs as a pipeline, camera ray to information layers to style recipe to outlines, so each stage can be read and tuned on its own.</p>
+              </div>
+              <figure class="fig">
+                <img src="images/computation/scotty3D/compare_cbox.png" alt="Path trace next to the anime style">
+                <figcaption>Same scene, same lighting — A3 path trace, then the anime recipe</figcaption>
+              </figure>
+            </div>
+
+            <figure class="fig mid">
+              <img src="images/computation/scotty3D/grid_all.png" alt="Three scenes rendered in five treatments">
+              <figcaption>Three scenes, five treatments — A3 path trace · Anime · Ink · Architectural · Blueprint</figcaption>
+            </figure>
+
+            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+              <div class="txt">
+                <p class="tagline">How it works</p>
+                <h2>Information layers first, style second</h2>
+                <p class="body-copy">Each camera ray records more than colour: normal, depth, object id, how directly light reaches the surface (N·L), whether each shadow ray got through, and how squarely the surface faces the viewer (N·V). A six-step recipe — background, tone band, material colour, shadow tint, hatching, rim light — turns those layers into the final pixel. Any single layer can be switched on from a debug menu, which is how a recipe gets tuned.</p>
+              </div>
+              <figure class="fig">
+                <img src="images/computation/scotty3D/grid_info_layers.png" alt="The information layers behind one frame">
+                <figcaption>Normal · depth · object id · lit (N·L) · shadow mask · N·V · edges · result</figcaption>
+              </figure>
+            </div>
+
+            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+              <div class="txt">
+                <p class="tagline">Outlines</p>
+                <p class="body-copy">A separate pass casts one extra ray per pixel centre to build a G-buffer. A pixel becomes a line when its neighbour belongs to a different object, jumps in depth, or turns sharply in normal: boundary, silhouette, crease.</p>
+              </div>
+              <div class="txt">
+                <p class="tagline">Authoring</p>
+                <p class="body-copy">Every control lives in the Render window, so a look is dialled in by an artist rather than recompiled by a programmer. Four presets ship with it, and any combination can be saved by name and carried to another scene.</p>
+              </div>
+            </div>
+            <div class="pair match">
+              <figure class="fig">
+                <video src="images/computation/scotty3D/section_plane.mp4" muted loop autoplay playsinline preload="metadata"></video>
+                <figcaption>A2.5 — section plane, poché, one-click plan and section</figcaption>
+              </figure>
+              <figure class="fig">
+                <video src="images/computation/scotty3D/styles.mp4" muted loop autoplay playsinline preload="metadata"></video>
+                <figcaption>A5.5 — the stylized controls, driven live</figcaption>
+              </figure>
+            </div>
+
+          </section>
+
+        </div>`}
+    ]
+  },
+  {
+    id:"manusense", cat:"Computation", title:"Design-for-Manufacturing Assistant", year:"2026",
     image:"images/computation/manusense/demo.mp4", fit:"contain",
     tags:["AI/ML","Tooling","Fabrication"],
     sub:"AI-assisted manufacturability checks for CNC milling, with the designer and the machinist in one interface.",
@@ -622,304 +868,6 @@ const PROJECTS = [
         </div>`}
     ]
   },
- {
-    id:"scotty3d", cat:"Computation", title:"Rendering Engine from Scratch", year:"2026",
-    image:"images/computation/scotty3D/styles.mp4",fit:"contain",
-    tags:["Computer Graphics","Tooling"],
-    sub:"Building a complete 3D renderer in C++: rasterizer, mesh editor, path tracer, animation system.",
-    meta:{Role:"Individual · A5.5 with Isabella Kwon",Context:"15662 · Computer Graphics · CMU",Instructor:"Oscar Dadfar",Stack:"C++",Completed:"Dec 2026"},
-    blocks:[
-      {html:`
-        <div class="lay">
-
-          <section class="sect">
-            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
-
-              <div class="txt">
-                <p class="tagline">Scope</p>
-                <h2>A renderer written end to end, not a renderer driven</h2>
-                <p class="body-copy">Scotty3D is the graphics framework behind CMU's 15-362/662. The application shell is given; every part that actually makes an image is not. Across six assignments I implement the pipeline myself in C++, screen-space rasterization, halfedge mesh operations, a physically based path tracer, and a skeletal animation system, each validated against the course test suite.</p>
-
-                <p class="tagline" style="margin-top:22px">Why it's here</p>
-                <p class="body-copy">Most of my work sits on top of graphics tools. This is the layer underneath them: what a clipping plane, a subdivision surface, or a soft shadow costs to compute, and why the tools I build with behave the way they do.</p>
-              </div>
-
-              <figure class="fig">
-                <img src="images/computation/scotty3D/profile.png" alt="Scotty3D Render window, path trace">
-                <figcaption>The Render window after A3 — path trace in progress</figcaption>
-              </figure>
-
-            </div>
-
-            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
-
-              <div class="txt">
-                <p class="tagline">Build order</p>
-                <ul style="list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)">
-                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
-                    <span class="mono" style="color:var(--ink-3)">A0</span>
-                    <span style="font-size:var(--fs-small)">Toolchain, math and container libraries, debugging workflow</span>
-                    <span class="mono" style="color:var(--mint-deep)">Done</span>
-                  </li>
-                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
-                    <span class="mono" style="color:var(--ink-3)">A1</span>
-                    <span style="font-size:var(--fs-small)">Rasterizer — line and triangle rasterization, depth and blending, mip-mapping, supersampling</span>
-                    <span class="mono" style="color:var(--mint-deep)">Done</span>
-                  </li>
-                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
-                    <span class="mono" style="color:var(--ink-3)">A2</span>
-                    <span style="font-size:var(--fs-small)">MeshEdit — local and global halfedge operations, plus all eight optional operations, remeshing and simplification</span>
-                    <span class="mono" style="color:var(--mint-deep)">Done</span>
-                  </li>
-                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
-                    <span class="mono" style="color:var(--ink-3)">A2.5</span>
-                    <span style="font-size:var(--fs-small)">Independent extension — section planes and poché, right</span>
-                    <span class="mono" style="color:var(--mint-deep)">Done</span>
-                  </li>
-                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
-                    <span class="mono" style="color:var(--ink-3)">A3</span>
-                    <span style="font-size:var(--fs-small)">Path tracer — camera rays, BVH acceleration, materials, direct and environment lighting</span>
-                    <span class="mono" style="color:var(--mint-deep)">Done</span>
-                  </li>
-                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
-                    <span class="mono" style="color:var(--ink-3)">A4</span>
-                    <span style="font-size:var(--fs-small)">Animation — splines, skeleton kinematics, skinning, particles</span>
-                    <span class="mono" style="color:var(--mint-deep)">Done</span>
-                  </li>
-                  <li style="display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule)">
-                    <span class="mono" style="color:var(--ink-3)">A5.5</span>
-                    <span style="font-size:var(--fs-small)">Final extension — artist-customizable stylized path tracing, below</span>
-                    <span class="mono" style="color:var(--mint-deep)">Done</span>
-                  </li>
-                </ul>
-                <p class="body-copy" style="color:var(--ink-3);font-size:var(--fs-micro);margin-top:12px">Coursework, so the source stays private.</p>
-              </div>
-
-              <div class="txt">
-                <p class="tagline">A2.5 · Independent extension</p>
-                <h2>The architect's section, inside a renderer</h2>
-                <p class="body-copy">A section is the drawing architects think with, and Scotty3D had no way to make one. I added the section plane as a new scene object: place it, move or rotate it, and the model is cut live in the viewport.</p>
-                <p class="body-copy">The cut face takes a poché, left open to show the inside, filled solid, hatched, or crosshatched, with fill, paper colour, profile line weight, hatch spacing and angle all adjustable. Look-direction buttons snap the camera square to the plane, as a plan, along ±X or ±Z, or flipped, so a plan or section is one click. With Cut Render on, the same cut carries through to the rendered image.</p>
-                <p class="body-copy">The result is a renderer that also draws: one model gives a plan cut at any height and a section through the stair, without leaving Scotty3D for a CAD package.</p>
-              </div>
-
-            </div>
-          </section>
-
-          <section class="sect">
-
-            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
-              <div class="txt">
-                <p class="tagline">A5.5 · Final extension</p>
-                <h2>A path tracer that renders in a style you can author</h2>
-                <p class="body-copy">With Isabella Kwon I extended the A3 path tracer into a stylized renderer. The same scene, geometry and lighting can come out photoreal, as anime cel shading, as pen-and-ink hatching, as an architectural drawing, or as a blueprint. It runs as a pipeline, camera ray to information layers to style recipe to outlines, so each stage can be read and tuned on its own.</p>
-              </div>
-              <figure class="fig">
-                <img src="images/computation/scotty3D/compare_cbox.png" alt="Path trace next to the anime style">
-                <figcaption>Same scene, same lighting — A3 path trace, then the anime recipe</figcaption>
-              </figure>
-            </div>
-
-            <figure class="fig mid">
-              <img src="images/computation/scotty3D/grid_all.png" alt="Three scenes rendered in five treatments">
-              <figcaption>Three scenes, five treatments — A3 path trace · Anime · Ink · Architectural · Blueprint</figcaption>
-            </figure>
-
-            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
-              <div class="txt">
-                <p class="tagline">How it works</p>
-                <h2>Information layers first, style second</h2>
-                <p class="body-copy">Each camera ray records more than colour: normal, depth, object id, how directly light reaches the surface (N·L), whether each shadow ray got through, and how squarely the surface faces the viewer (N·V). A six-step recipe — background, tone band, material colour, shadow tint, hatching, rim light — turns those layers into the final pixel. Any single layer can be switched on from a debug menu, which is how a recipe gets tuned.</p>
-              </div>
-              <figure class="fig">
-                <img src="images/computation/scotty3D/grid_info_layers.png" alt="The information layers behind one frame">
-                <figcaption>Normal · depth · object id · lit (N·L) · shadow mask · N·V · edges · result</figcaption>
-              </figure>
-            </div>
-
-            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
-              <div class="txt">
-                <p class="tagline">Outlines</p>
-                <p class="body-copy">A separate pass casts one extra ray per pixel centre to build a G-buffer. A pixel becomes a line when its neighbour belongs to a different object, jumps in depth, or turns sharply in normal: boundary, silhouette, crease.</p>
-              </div>
-              <div class="txt">
-                <p class="tagline">Authoring</p>
-                <p class="body-copy">Every control lives in the Render window, so a look is dialled in by an artist rather than recompiled by a programmer. Four presets ship with it, and any combination can be saved by name and carried to another scene.</p>
-              </div>
-            </div>
-            <div class="pair match">
-              <figure class="fig">
-                <video src="images/computation/scotty3D/section_plane.mp4" muted loop autoplay playsinline preload="metadata"></video>
-                <figcaption>A2.5 — section plane, poché, one-click plan and section</figcaption>
-              </figure>
-              <figure class="fig">
-                <video src="images/computation/scotty3D/styles.mp4" muted loop autoplay playsinline preload="metadata"></video>
-                <figcaption>A5.5 — the stylized controls, driven live</figcaption>
-              </figure>
-            </div>
-
-          </section>
-
-        </div>`}
-    ]
-  },
-  {
-    id:"section-automation", cat:"Computation", title:"Section Automation Plugin", year:"2026",
-    image:"images/computation/plugin/sectiontoolkit_demo.mp4", fit:"contain", tags:["Automation","Tooling"],    sub:"A Rhino 8 / Grasshopper plugin that automates section drawing and sheet set generation.",
-    meta:{Role:"Developer",Context:"HKS LINE (Labatory of INtensive Exploration)",Advisors:"Deniz Arslan, Tim Logan",Stack:"C#, Python, RhinoCommon",Completed:"Aug 2026"},
-    metaSpan:{Context:2},
-    blocks:[
-      {html:`
-        <div class="lay">
-
-          <div class="trio">
-            <div class="txt">
-              <p class="tagline">The problem</p>
-              <h2>Section documentation is hours of identical, error-prone drafting</h2>
-              <p class="body-copy">Cutting sections, naming views, laying them out to scale, dropping in title blocks and key plans — every project repeats the same sequence by hand, and every hand-made sheet set drifts out of sync the moment the model changes.</p>
-            </div>
-
-            <div class="txt">
-              <p class="tagline">What it does</p>
-              <h2>Geometry in, coordinated sheet set out</h2>
-              <p class="body-copy">SectionToolkit takes model geometry, section curves or section planes and produces the documentation set programmatically: clipping planes and named section views, one to four views laid out per sheet at a chosen architectural scale, viewports sized adaptively rather than dimensioned by hand, title blocks, key plans with per-sheet cut indicators, and PDF export with resolution control.</p>
-            </div>
-
-            <div class="txt">
-              <p class="tagline">How it was built</p>
-              <h2>Modular, unit-aware, and shipped</h2>
-              <p class="body-copy">The architecture is modular and unit-aware, so a project in imperial and one in metric run through the same components without a rewrite — and a set of RhinoCommon issues around view generation and PDF export had to be solved along the way. Developed independently over a summer at HKS LINE, released under MIT, and installable through Rhino's own Package Manager rather than handed over as a folder of files.</p>
-            </div>
-          </div>
-
-          <div class="pair">
-            <figure class="fig fill">
-              <img src="images/computation/plugin/section_toolkit_component_icons.jpg" alt="SectionToolkit component icons">
-              <figcaption>The component set</figcaption>
-            </figure>
-            <figure class="fig fill">
-              <img src="images/computation/plugin/annotated_basic_workflow_diagram.jpg" alt="Annotated basic workflow">
-              <figcaption>Basic workflow, annotated</figcaption>
-            </figure>
-          </div>
-
-          <figure class="fig vid-fig">
-            <div class="vid" onclick="playVid(this,'E5vQ_qrTCm8')">
-              <img src="images/computation/plugin/demo_poster.jpg" alt="SectionToolkit demo video">
-              <span class="play"><span>Watch the 6-min demo</span></span>
-            </div>
-            <figcaption>Full walkthrough — model to coordinated sheet set</figcaption>
-          </figure>
-
-          <div class="gal six">
-            <figure class="fig fill">
-              <img src="images/computation/plugin/components/run_control.png" alt="Run Control">
-              <figcaption>Run Control</figcaption>
-            </figure>
-            <figure class="fig fill">
-              <img src="images/computation/plugin/components/unit_context.png" alt="Unit Context">
-              <figcaption>Unit Context</figcaption>
-            </figure>
-            <figure class="fig fill">
-              <img src="images/computation/plugin/components/sheet_settings.png" alt="Sheet Settings">
-              <figcaption>Sheet Settings</figcaption>
-            </figure>
-            <figure class="fig fill">
-              <img src="images/computation/plugin/components/section_generator.png" alt="Section Generator">
-              <figcaption>Section Generator</figcaption>
-            </figure>
-            <figure class="fig fill">
-              <img src="images/computation/plugin/components/sheet_generator.png" alt="Sheet Generator">
-              <figcaption>Sheet Generator</figcaption>
-            </figure>
-            <figure class="fig fill">
-              <img src="images/computation/plugin/components/key_plan_generator.png" alt="Key Plan Generator">
-              <figcaption>Key Plan Generator</figcaption>
-            </figure>
-          </div>
-
-          <div class="gal five">
-            <figure class="fig fill">
-              <img src="images/computation/plugin/components/key_plan_control.png" alt="Key Plan Control">
-              <figcaption>Key Plan Control</figcaption>
-            </figure>
-            <figure class="fig fill">
-              <img src="images/computation/plugin/components/name_builder.png" alt="Name Builder">
-              <figcaption>Name Builder</figcaption>
-            </figure>
-            <figure class="fig fill">
-              <img src="images/computation/plugin/components/TB_control.png" alt="Title Block Control">
-              <figcaption>Title Block Control</figcaption>
-            </figure>
-            <figure class="fig fill">
-              <img src="images/computation/plugin/components/display_control.png" alt="Display Control">
-              <figcaption>Display Control</figcaption>
-            </figure>
-            <figure class="fig fill">
-              <img src="images/computation/plugin/components/print_control.png" alt="Print Control">
-              <figcaption>Print Control</figcaption>
-            </figure>
-          </div>
-
-          <div class="btn-row">
-            <a class="btn" data-cur="link" href="https://www.food4rhino.com/en/app/sectiontoolkit" target="_blank" rel="noopener">Install from Food4Rhino <span aria-hidden="true">↗</span></a>
-            <a class="btn" data-cur="link" href="https://github.com/SunKaiwen1023/SectionToolkit" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-
-        </div>`}
-    ]
-  },
-  {
-    id:"sketch2stl", cat:"Computation", title:"Sketch-to-STL", year:"2026",
-    image:"images/computation/stl/cropped.gif", fit:"contain",
-    tags:["AI/ML","Computer Vision","Tooling"],
-    sub:"Draw a part by hand, get a watertight STL — two models do the CAD translation.",
-    meta:{Collaborators:"Pakin Kittithanyakorn",Instructor:"Chris McComb",Context:"24-679 · Designing and Prototyping AI Systems · CMU",Stack:"Python, scikit-learn, PyTorch, ONNX, Gradio, trimesh",Completed:"Oct 2026"},
-    blocks:[
-      {html:`
-        <div class="lay">
-
-          <div class="trio">
-            <div class="txt">
-              <p class="tagline">The problem</p>
-              <h2>Everyone can draw the part; almost nobody can model it</h2>
-              <p class="body-copy">Turning a rough idea into a printable part still means learning sketch planes, constraints, extrude dialogs and mesh export. Most people can already draw what they want, the jump from that drawing to a printable file is guarded by a CAD learning curve. sketch2stl starts from the drawing: you sketch 2-D shapes with a mouse, and the app recognises them, cleans them up and builds a watertight STL.</p>
-            </div>
-
-            <div class="txt">
-              <p class="tagline">Two models</p>
-              <h2>One names the stroke, one decides the 3-D operation</h2>
-              <p class="body-copy">ML1 is a gradient-boosted classifier trained from scratch on 14,608 synthetic strokes derived from the Fusion 360 Gallery; from twelve geometric features it names each stroke a line, arc, circle, rectangle or polyline. ML2 is an ImageNet ResNet-18 fine-tuned on 6,911 CAD half-profiles, deciding whether a half-outline drawn against a centreline should be revolved or mirrored, the 3-D decision beginners most often get wrong. It ships as ONNX so the app needs no PyTorch at run time.</p>
-            </div>
-
-            <div class="txt">
-              <p class="tagline">What it cost, what it's worth</p>
-              <h2>Three actions instead of twelve, and the model shows its work</h2>
-              <p class="body-copy">ML1 reaches 0.964 macro-F1 on held-out synthetic strokes and 0.765 on 325 real hand-drawn ones; ML2 is right 96.6% of the time against a 55% rule baseline. A plate with two holes takes three actions here and about twelve in Fusion 360. Every model decision is drawn on the canvas with its confidence and can be overridden, because a wrong snap costs one click to fix rather than a broken part. The honest weak point is real polylines, read as rectangles at F1 0.36, the next thing to fix.</p>
-            </div>
-          </div>
-
-          <div class="pair">
-            <figure class="fig fill">
-              <img src="images/computation/stl/cropped.gif" alt="Half profile revolved into a turned part">
-              <figcaption>Half + centreline → ML2 picks Revolve</figcaption>
-            </figure>
-            <figure class="fig fill">
-              <img src="images/computation/stl/cropped_2.gif" alt="Sketched shapes extruded into a plate">
-              <figcaption>Free draw → ML1 names the shapes, Add volume extrudes</figcaption>
-            </figure>
-          </div>
-
-          <div class="btn-row">
-            <a class="btn" data-cur="link" href="https://colab.research.google.com/github/SunKaiwen1023/sketch2stl/blob/main/notebooks/run_app_colab.ipynb" target="_blank" rel="noopener">Try it in Colab <span aria-hidden="true">↗</span></a>
-            <a class="btn" data-cur="link" href="https://github.com/SunKaiwen1023/sketch2stl" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
-            <a class="btn" data-cur="link" href="https://huggingface.co/pakiino/sketch2stl-recognizer" target="_blank" rel="noopener">Models on Hugging Face <span aria-hidden="true">↗</span></a>
-            <a class="btn" data-cur="link" href="https://huggingface.co/datasets/pakiino/sketch2stl-datasets" target="_blank" rel="noopener">Dataset <span aria-hidden="true">↗</span></a>
-          </div>
-
-        </div>`}
-    ]
-  },
   {
     id:"gesture-to-robot", cat:"Computation", title:"Gesture-to-Robot Collaborative Drawing", year:"2026",
     image:"images/computation/air/air_profile.gif", tags:["Robotics","Computer Vision","AI/ML","Interaction"],
@@ -988,6 +936,57 @@ const PROJECTS = [
               <img src="images/computation/air/frames.jpg" alt="Captured frames">
               <figcaption>Captured frames</figcaption>
             </figure>
+          </div>
+
+        </div>`}
+    ]
+  },
+  {
+    id:"sketch2stl", cat:"Computation", title:"Sketch-to-STL", year:"2026",
+    image:"images/computation/stl/cropped.gif", fit:"contain",
+    tags:["AI/ML","Computer Vision","Tooling"],
+    sub:"Draw a part by hand, get a watertight STL — two models do the CAD translation.",
+    meta:{Collaborators:"Pakin Kittithanyakorn",Instructor:"Chris McComb",Context:"24-679 · Designing and Prototyping AI Systems · CMU",Stack:"Python, scikit-learn, PyTorch, ONNX, Gradio, trimesh",Completed:"Oct 2026"},
+    blocks:[
+      {html:`
+        <div class="lay">
+
+          <div class="trio">
+            <div class="txt">
+              <p class="tagline">The problem</p>
+              <h2>Everyone can draw the part; almost nobody can model it</h2>
+              <p class="body-copy">Turning a rough idea into a printable part still means learning sketch planes, constraints, extrude dialogs and mesh export. Most people can already draw what they want, the jump from that drawing to a printable file is guarded by a CAD learning curve. sketch2stl starts from the drawing: you sketch 2-D shapes with a mouse, and the app recognises them, cleans them up and builds a watertight STL.</p>
+            </div>
+
+            <div class="txt">
+              <p class="tagline">Two models</p>
+              <h2>One names the stroke, one decides the 3-D operation</h2>
+              <p class="body-copy">ML1 is a gradient-boosted classifier trained from scratch on 14,608 synthetic strokes derived from the Fusion 360 Gallery; from twelve geometric features it names each stroke a line, arc, circle, rectangle or polyline. ML2 is an ImageNet ResNet-18 fine-tuned on 6,911 CAD half-profiles, deciding whether a half-outline drawn against a centreline should be revolved or mirrored, the 3-D decision beginners most often get wrong. It ships as ONNX so the app needs no PyTorch at run time.</p>
+            </div>
+
+            <div class="txt">
+              <p class="tagline">What it cost, what it's worth</p>
+              <h2>Three actions instead of twelve, and the model shows its work</h2>
+              <p class="body-copy">ML1 reaches 0.964 macro-F1 on held-out synthetic strokes and 0.765 on 325 real hand-drawn ones; ML2 is right 96.6% of the time against a 55% rule baseline. A plate with two holes takes three actions here and about twelve in Fusion 360. Every model decision is drawn on the canvas with its confidence and can be overridden, because a wrong snap costs one click to fix rather than a broken part. The honest weak point is real polylines, read as rectangles at F1 0.36, the next thing to fix.</p>
+            </div>
+          </div>
+
+          <div class="pair">
+            <figure class="fig fill">
+              <img src="images/computation/stl/cropped.gif" alt="Half profile revolved into a turned part">
+              <figcaption>Half + centreline → ML2 picks Revolve</figcaption>
+            </figure>
+            <figure class="fig fill">
+              <img src="images/computation/stl/cropped_2.gif" alt="Sketched shapes extruded into a plate">
+              <figcaption>Free draw → ML1 names the shapes, Add volume extrudes</figcaption>
+            </figure>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn" data-cur="link" href="https://colab.research.google.com/github/SunKaiwen1023/sketch2stl/blob/main/notebooks/run_app_colab.ipynb" target="_blank" rel="noopener">Try it in Colab <span aria-hidden="true">↗</span></a>
+            <a class="btn" data-cur="link" href="https://github.com/SunKaiwen1023/sketch2stl" target="_blank" rel="noopener">Source on GitHub <span aria-hidden="true">↗</span></a>
+            <a class="btn" data-cur="link" href="https://huggingface.co/pakiino/sketch2stl-recognizer" target="_blank" rel="noopener">Models on Hugging Face <span aria-hidden="true">↗</span></a>
+            <a class="btn" data-cur="link" href="https://huggingface.co/datasets/pakiino/sketch2stl-datasets" target="_blank" rel="noopener">Dataset <span aria-hidden="true">↗</span></a>
           </div>
 
         </div>`}
@@ -1687,7 +1686,7 @@ function viewHome(){
       </div>
       <div class="hero-foot">
         <div><span class="k mono">Focus</span><span class="v">${esc(PROFILE.focus)}</span></div>
-        <div><span class="k mono">Currently</span><span class="v">Research Assistant, Design Research Collective <br>Teaching Assistant of Generative Modeling <br>Web Designer at CodeLab</span></div>
+        <div><span class="k mono">Currently</span><span class="v">Research Assistant, Design Research Collective <br>Teaching Assistant of Generative Modeling</span></div>
         <div><span class="k mono">Recently</span><span class="v">Computational Design Intern, HKS LINE, Washington DC</span></div>
       </div>
     </section>
