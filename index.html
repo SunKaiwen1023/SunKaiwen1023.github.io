@@ -468,6 +468,161 @@ const PROFILE = {
 const PROJECTS = [
   /* ---------- COMPUTATION ---------- */
  {
+    id:"manusense", cat:"Computation", title:"ManuSense", year:"2026",
+    image:"images/computation/manusense/demo.mp4", fit:"contain",
+    tags:["AI/ML","Tooling","Fabrication"],
+    sub:"AI-assisted manufacturability checks for CNC milling, with the designer and the machinist in one interface.",
+    meta:{Role:"Interface design · design-intent study · integration",Team:"Victor Tishkevich, Perrin Woods, Chloe Xu, Gwen Guan",Partner:"Autodesk",Context:"24679 · Designing and Deploying AI/ML Systems · CMU",Stack:"React, react-three-fiber, FastAPI, CadQuery, GPT-5 / Claude",Completed:"Dec 2026"},
+    blocks:[
+      {html:`
+        <div class="lay">
+
+          <section class="sect">
+            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+              <div class="txt">
+                <p class="tagline">The problem</p>
+                <h2>Manufacturing limits show up after the modeling is done</h2>
+                <p class="body-copy">CNC parts lose days to back-and-forth between designers and machinists. Inside corners sharper than any cutter, walls too thin to machine, pockets the tools can't reach: these only surface once the model is finished. Junior engineers and students often lack shop experience, and each shop's knowledge of its own machines and tools isn't written down anywhere a designer can use it.</p>
+
+                <p class="tagline" style="margin-top:22px">What we built</p>
+                <p class="body-copy">One web app with two roles that see the same part, flags and notes. The designer opens a part as CadQuery code, marks what must not change and why, runs the check and applies AI-proposed fixes. The machinist sets up the shop's machines and tools, then answers each flag. Built with a team of five for Autodesk.</p>
+              </div>
+              <figure class="fig">
+                <img src="images/computation/manusense/01_designer_label_intent.png" alt="Designer labelling an edge of the part as locked">
+                <figcaption>Final build — an edge labelled Length fixed · Locked, with the reason the machinist and the agent both read</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="sect">
+            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+              <div class="txt">
+                <p class="tagline">Process</p>
+                <h2>Fourteen ideas, one shop-aware agent</h2>
+                <p class="body-copy">Fourteen ideas came out of individual brainstorms, two Autodesk meetings and shop interviews. Our partners' three questions cut them to five: could it be finished in four weeks, is the geometry code an LLM can edit, and is there a real designer–machinist gap. A weighted matrix picked the shop-aware DFM agent at 4.15 of 5, and two runners-up became parts of it, the cost estimator and the CAD converter.</p>
+              </div>
+              <div class="txt">
+                <p class="tagline">Three prototype rounds</p>
+                <p class="body-copy">Nov 16: a Gradio prototype with a role toggle, five stub checks and rule-based fixes, testing whether one shared screen could serve both roles. Nov 23: a React and FastAPI rebuild that added the design-intent step, with labels that survive rebuilds. Dec 2: the real validator, the LLM designer agent, shop presets and per-run cost reporting, integrated on one branch. We left Gradio because its 3D viewer can't select individual faces and edges, which the design-intent step depends on.</p>
+              </div>
+            </div>
+            <div class="pair">
+              <figure class="fig">
+                <img src="images/computation/manusense/concept_funnel_simple.png" alt="14 ideas filtered to 5 candidates and 1 concept">
+                <figcaption>14 ideas → 5 candidates → 1</figcaption>
+              </figure>
+              <figure class="fig">
+                <img src="images/computation/manusense/concept_scores_simple.png" alt="Weighted scores of the five candidates">
+                <figcaption>Weighted decision matrix, score out of 5</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="sect">
+            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+              <div class="txt">
+                <p class="tagline">My role · Interface</p>
+                <h2>Two users who don't share a vocabulary</h2>
+                <p class="body-copy">I came to this from design, and my part was making a designer and a machinist understand each other in one interface. I designed and built the start screen and role toggle, the designer's two steps (Part &amp; intent, then Check &amp; fix), and the machinist's view. Both roles share one colour system, numbered panels in reading order, and flags written in plain language.</p>
+              </div>
+              <div class="txt">
+                <p class="tagline">My role · Design intent</p>
+                <h2>How a designer says what must not change</h2>
+                <p class="body-copy">I ran the design-intent input study. It produced the labelling model: a selection, a property, a strictness (Locked, ± Tolerance, Prefer, Free) and a reason. Properties the validator can measure are "checked"; the rest travel as notes. Labels stay on the right geometry when the code is rebuilt, re-found by geometric fingerprint.</p>
+              </div>
+            </div>
+            <figure class="fig">
+              <img src="images/computation/manusense/user_workflow.png" alt="Designer, system and machinist lanes in one loop">
+              <figcaption>Designer and machinist, one part, one loop</figcaption>
+            </figure>
+            <figure class="fig">
+              <img src="images/computation/manusense/design_intent_model.png" alt="How a design-intent label is built and survives rebuilds">
+              <figcaption>The design-intent model — selection × property × strictness + a reason</figcaption>
+            </figure>
+            <div class="pair" style="grid-template-columns:minmax(0,1.172fr) minmax(0,1.302fr)">
+              <figure class="fig">
+                <img src="images/computation/manusense/03_prototype_fix_blocked_by_intent.png" alt="Prototype: a fix blocked by a locked face">
+                <figcaption>Prototype, Nov 23 — the intended interaction: a fix blocked because it would move a locked face</figcaption>
+              </figure>
+              <figure class="fig">
+                <img src="images/computation/manusense/04_prototype_machinist_view.png" alt="Prototype: the machinist's view">
+                <figcaption>Prototype, Nov 23 — the machinist's view: shop profile, tool library, the designer's intent, reply</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section class="sect">
+            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+              <div class="txt">
+                <p class="tagline">System</p>
+                <h2>Deterministic tools measure, the LLM only proposes</h2>
+                <p class="body-copy">One React interface talks to one FastAPI service. The part is checked against that shop's limits with a 93-rule CNC design-for-manufacturing ruleset and priced; an LLM agent (GPT-5 or Claude) proposes and explains a code fix, then the part is checked again. Every AI run shows its tokens and dollar cost.</p>
+              </div>
+              <div class="txt">
+                <p class="tagline">Who built what</p>
+                <p class="body-copy">CAD-to-CadQuery converter and cost predictor: Chloe Xu. Validator ruleset and agent: Perrin Woods. AI designer agent: Victor Tishkevich. Machine and tool presets with auto-select: Gwen Guan. Interface, design-intent labels and integration: me. The converter builds on a published model, CADENA, rather than one we trained; the cost predictor's graph neural network, at 85–87% face-type accuracy, is Chloe's work.</p>
+              </div>
+            </div>
+            <figure class="fig">
+              <img src="images/computation/manusense/architecture_data_flow.png" alt="How a part moves through ManuSense">
+              <figcaption>Architecture and data flow, with each teammate's component</figcaption>
+            </figure>
+          </section>
+
+          <section class="sect">
+            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+              <div class="txt">
+                <p class="tagline">Results</p>
+                <ul style="list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)">
+                  <li style="display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)">
+                    <span class="mono" style="color:var(--mint-deep)">11 / 11</span>
+                    <span style="font-size:var(--fs-small)">injected defects flagged across 10 test parts, 10 of them on the correct face</span>
+                  </li>
+                  <li style="display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)">
+                    <span class="mono" style="color:var(--mint-deep)">3 → 0</span>
+                    <span style="font-size:var(--fs-small)">open issues on the sample sensor bracket after one AI fix</span>
+                  </li>
+                  <li style="display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)">
+                    <span class="mono" style="color:var(--mint-deep)">~2 min</span>
+                    <span style="font-size:var(--fs-small)">for a typical AI fix, the median of 10 timed fixes (74–278 s)</span>
+                  </li>
+                  <li style="display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)">
+                    <span class="mono" style="color:var(--mint-deep)">~$0.17</span>
+                    <span style="font-size:var(--fs-small)">for one measured fix, GPT-5 with 13 API calls; a single run, not an average</span>
+                  </li>
+                  <li style="display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--rule)">
+                    <span class="mono" style="color:var(--mint-deep)">3 rounds</span>
+                    <span style="font-size:var(--fs-small)">of AI-simulated usability testing with four persona agents: product designer, job-shop lead, student, senior DFM engineer</span>
+                  </li>
+                </ul>
+              </div>
+              <figure class="fig">
+                <img src="images/computation/manusense/02_designer_ai_fix_final_build.png" alt="Final build after an AI fix: ready for the shop">
+                <figcaption>Final build — after one GPT-5 fix: ready for the shop, with the agent's explanation and its cost</figcaption>
+              </figure>
+            </div>
+
+            <div class="row" style="grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)">
+              <div class="txt">
+                <p class="tagline">What isn't done yet</p>
+                <p class="body-copy">Design-intent labels aren't enforced in the final build. They reach the agent as notes, and 3 of 10 AI fixes broke one. Usability testing used AI personas, not real users. The cost model prices material and setups but not machining effort, so some fixes show no cost change, and lead time is a placeholder.</p>
+              </div>
+              <div class="txt">
+                <p class="tagline">Next</p>
+                <p class="body-copy">Enforce design intent after every fix, which is the main step. Then check cost estimates against real shop quotes, test with real designers and machinists, and integrate with the CAD tools they already use. The interface already has room for the first: the Nov 23 prototype designed the blocked-fix message and the before-and-after comparison it would need.</p>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <a class="btn" data-cur="link" href="images/computation/manusense/ManuSense_Final_Report.pdf" target="_blank" rel="noopener">Read the report <span aria-hidden="true">↗</span></a>
+              <a class="btn" data-cur="link" href="https://github.com/CXu0630/AutodeskManufacturing" target="_blank" rel="noopener">Code on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </section>
+
+        </div>`}
+    ]
+  },
+ {
     id:"scotty3d", cat:"Computation", title:"Rendering Engine from Scratch", year:"2026",
     image:"images/computation/scotty3D/styles.mp4",fit:"contain",
     tags:["Computer Graphics","Tooling"],
@@ -610,8 +765,7 @@ const PROJECTS = [
   },
   {
     id:"section-automation", cat:"Computation", title:"Section Automation Plugin", year:"2026",
-    image:"images/computation/plugin/profile.jpg", tags:["Automation","Tooling"],
-    sub:"A Rhino 8 / Grasshopper plugin that automates section drawing and sheet set generation.",
+    image:"images/computation/plugin/sectiontoolkit_demo.mp4", fit:"contain", tags:["Automation","Tooling"],    sub:"A Rhino 8 / Grasshopper plugin that automates section drawing and sheet set generation.",
     meta:{Role:"Developer",Context:"HKS LINE (Labatory of INtensive Exploration)",Advisors:"Deniz Arslan, Tim Logan",Stack:"C#, Python, RhinoCommon",Completed:"Aug 2026"},
     metaSpan:{Context:2},
     blocks:[
